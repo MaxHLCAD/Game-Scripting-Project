@@ -343,7 +343,7 @@ MonoBehaviour:
   randomTorque: 50
   moneyScript: {fileID: 0}
   betText: {fileID: 1370703021}
-  dice1Text: {fileID: 1954943199}
+  dice1Text: {fileID: 0}
   dice2Text: {fileID: 1124651033}
 --- !u!4 &218679531
 Transform:
@@ -1341,15 +1341,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1124651030}
   m_LocalRotation: {x: 0.00007377771, y: -0.000015168391, z: 0.000011610836, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.44}
+  m_LocalPosition: {x: 0, y: 0, z: 1.5249997}
   m_LocalScale: {x: 0.011021182, y: 0.011021182, z: 0.011021182}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 679601667}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -439.4482, y: -245.66293}
+  m_AnchoredPosition: {x: 0.051513672, y: 1.4619446}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1818360608 &1124651032
@@ -2663,11 +2663,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1.9999998, z: 1.9999998}
   m_Center: {x: 0, y: 0, z: -0.00000023841858}
---- !u!4 &2114854581 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1fdef9bd8f5217b4793c44a7bdfd062c, type: 3}
-  m_PrefabInstance: {fileID: 2114854575}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2676,7 +2671,6 @@ SceneRoots:
   - {fileID: 385210736}
   - {fileID: 667127245}
   - {fileID: 1794603608}
-  - {fileID: 679601667}
   - {fileID: 2114854575}
   - {fileID: 365779495}
   - {fileID: 1473104300}
@@ -2687,3 +2681,4 @@ SceneRoots:
   - {fileID: 1448028837}
   - {fileID: 1120832563}
   - {fileID: 1071942145}
+  - {fileID: 1124651031}
