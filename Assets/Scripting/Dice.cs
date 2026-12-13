@@ -22,6 +22,9 @@ public class Dice : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI betText;
 
+    [SerializeField] private TextMeshProUGUI dice1Text;
+    [SerializeField] private TextMeshProUGUI dice2Text;
+
     private bool hasBet = false;
     private bool hasRolled = false;
 
@@ -29,7 +32,7 @@ public class Dice : MonoBehaviour
     void Start()
     {
         //Grabbing money script
-        MoneyandWinLoseConditions[] tempArray = FindObjectsOfType(typeof(MoneyandWinLoseConditions)) as MoneyandWinLoseConditions[];
+        MoneyandWinLoseConditions[] tempArray = FindObjectsByType(typeof(MoneyandWinLoseConditions)) as MoneyandWinLoseConditions[];
         moneyScript = tempArray[0];
 
         dicePos1 = diceObject1.transform.position;
@@ -40,6 +43,12 @@ public class Dice : MonoBehaviour
     void LateUpdate()
     {
         betText.text = "Bet Amount: $" + betTotal;
+
+        int diceNum1 = GetDiceNum(diceObject1.transform);
+        int diceNum2 = GetDiceNum(diceObject2.transform);
+
+        dice1Text.text = diceNum1.ToString();
+        dice2Text.text = diceNum2.ToString();
 
         if (hasBet)
         {
@@ -52,9 +61,6 @@ public class Dice : MonoBehaviour
             {
                 hasBet = false;
 
-                int diceNum1 = GetDiceNum(diceObject1.transform);
-                int diceNum2 = GetDiceNum(diceObject2.transform);
-
                 Debug.Log("Dice 1: " + diceNum1);
                 Debug.Log("Dice 2: " + diceNum2);
 
@@ -66,6 +72,8 @@ public class Dice : MonoBehaviour
                 {
                     moneyScript.ChangeMoney(betTotal);
                 }
+
+                betTotal = Mathf.Min(betTotal, moneyScript.money);
 
                 hasRolled = false;
             }
