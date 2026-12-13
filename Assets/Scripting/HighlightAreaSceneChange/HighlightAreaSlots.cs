@@ -39,7 +39,7 @@ public class HighlightAreaSlots : MonoBehaviour
                 isPlayerInRange = false;
                 Debug.Log("Player left highlight zone");
             }
-            spriteRenderer.color = Color.green; //change back to whatever original color is
+            spriteRenderer.color = Color.white; //change back to whatever original color is
 
         }
     }
