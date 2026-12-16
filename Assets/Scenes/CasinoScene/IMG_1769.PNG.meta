@@ -105,12 +105,12 @@ TextureImporter:
       name: IMG_1769_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 2360
-        height: 1640
+        x: 964
+        y: 1142
+        width: 538
+        height: 381
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c7d8231745b6ed24d924f6c9deb6f16e
     internalID: 0
     vertices: []
     indices: 
