@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a908976c5e7773043b0660a66e9bfb2e
+guid: fbdf66ad3b104384c9997cc21de2b9a7
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Gome Pixel
+  - VCR OSD Mono
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
