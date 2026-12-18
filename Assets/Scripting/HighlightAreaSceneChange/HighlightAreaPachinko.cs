@@ -7,10 +7,13 @@ public class HighlightAreaPachinko : MonoBehaviour
     public float interactionDistance = 3f; //distance to interact with
     private bool isPlayerInRange = false;
     private SpriteRenderer spriteRenderer;
+    public AudioClip buzzerSound; // Assign in Inspector
+    private AudioSource audioSource;
 
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
     }
     void Update()
     {
@@ -29,7 +32,7 @@ public class HighlightAreaPachinko : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Return))
             {
-                SceneManager.LoadScene("PachinkoScene");
+                PlaySound();
             }
         }
         else
@@ -40,7 +43,11 @@ public class HighlightAreaPachinko : MonoBehaviour
                 Debug.Log("Player left highlight zone");
             }
             spriteRenderer.color = Color.white; //change back to whatever original color is
-
         }
+        
     }
+        public void PlaySound()
+        {
+            audioSource.PlayOneShot(buzzerSound);
+        }
 }

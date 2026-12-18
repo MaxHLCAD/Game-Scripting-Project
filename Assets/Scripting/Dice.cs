@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Dice : MonoBehaviour
@@ -28,7 +29,15 @@ public class Dice : MonoBehaviour
     private bool hasBet = false;
     private bool hasRolled = false;
 
+    [SerializeField] private AudioClip successSound;
+    [SerializeField] private AudioClip failureSound;
+    private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     void Start()
     {
         //Grabbing money script
@@ -67,10 +76,12 @@ public class Dice : MonoBehaviour
                 if (Mathf.Abs(diceNum1 - diceNum2) < 2)
                 {
                     moneyScript.ChangeMoney(-betTotal * 2);
+                    audioSource.PlayOneShot(successSound);
                 }
                 else
                 {
                     moneyScript.ChangeMoney(betTotal);
+                    audioSource.PlayOneShot(failureSound);
                 }
 
                 betTotal = Mathf.Min(betTotal, moneyScript.money);

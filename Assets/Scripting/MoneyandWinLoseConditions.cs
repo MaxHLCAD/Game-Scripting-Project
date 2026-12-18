@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Audio;
 
 public class MoneyandWinLoseConditions : MonoBehaviour
 {
@@ -11,9 +12,13 @@ public class MoneyandWinLoseConditions : MonoBehaviour
     public bool startDeathTimer = false; // ^
     public GameObject screenWin;
     public GameObject screenLost;
+    [SerializeField] private AudioClip winSound;
+    [SerializeField] private AudioClip loseSound;
+    private AudioSource audioSource;
 
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         DontDestroyOnLoad(gameObject);
         SceneManager.LoadScene("CasinoScene");
         screenWin.SetActive(false);
@@ -62,8 +67,8 @@ public class MoneyandWinLoseConditions : MonoBehaviour
     void YouLose()
     {
         hasLost = true;
-        startDeathTimer = true;
         screenLost.SetActive(true);
+        audioSource.PlayOneShot(loseSound);
         //Destroy(player);
     }
 
@@ -73,6 +78,7 @@ public class MoneyandWinLoseConditions : MonoBehaviour
         Debug.Log("ya did it bud");
         //SceneManager.LoadScene("WinScreen");
         screenWin.SetActive(true);
+        audioSource.PlayOneShot(winSound);
     }
 
     public void Reset()
@@ -83,20 +89,20 @@ public class MoneyandWinLoseConditions : MonoBehaviour
     }
 
     // i thought itd be funny if the player just dies before it takes you to the loss screen; remove if yall want
-    void FixedUpdate()
-    {
-        if (startDeathTimer == true && hasLost == true) 
-        {
-            playerDeathTimer += Time.fixedDeltaTime;
-            Debug.Log(playerDeathTimer);
+    //void FixedUpdate()
+    //{
+        //if (startDeathTimer == true && hasLost == true) 
+        //{
+            //playerDeathTimer += Time.fixedDeltaTime;
+            //Debug.Log(playerDeathTimer);
 
-            if (playerDeathTimer >= 5f)
-            {
-                playerDeathTimer = 0f;
-                startDeathTimer = false;
-                Debug.Log("you tapped out...");
-                //SceneManager.LoadScene("LoseScreen");
-            }
-        }
-    }
+            //if (playerDeathTimer >= 5f)
+            //{
+               // playerDeathTimer = 0f;
+               // startDeathTimer = false;
+               // Debug.Log("you tapped out...");
+               // //SceneManager.LoadScene("LoseScreen");
+            //}
+        //}
+    //}
 }

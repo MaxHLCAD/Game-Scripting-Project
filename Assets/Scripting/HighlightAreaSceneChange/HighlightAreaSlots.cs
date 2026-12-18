@@ -7,10 +7,13 @@ public class HighlightAreaSlots : MonoBehaviour
     public float interactionDistance = 3f; //distance to interact with
     private bool isPlayerInRange = false;
     private SpriteRenderer spriteRenderer;
+    public AudioClip buzzerSound; // Assign in Inspector
+    private AudioSource audioSource;
 
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
     }
     void Update()
     {
@@ -29,7 +32,7 @@ public class HighlightAreaSlots : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Return))
             {
-                SceneManager.LoadScene("SlotsScene");
+                PlaySound();
             }
         }
         else
@@ -42,5 +45,9 @@ public class HighlightAreaSlots : MonoBehaviour
             spriteRenderer.color = Color.white; //change back to whatever original color is
 
         }
+    }
+    public void PlaySound()
+    {
+        audioSource.PlayOneShot(buzzerSound);
     }
 }
