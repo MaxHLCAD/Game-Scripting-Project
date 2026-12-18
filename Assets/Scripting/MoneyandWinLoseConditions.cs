@@ -67,18 +67,16 @@ public class MoneyandWinLoseConditions : MonoBehaviour
     void YouLose()
     {
         hasLost = true;
-        screenLost.SetActive(true);
-        audioSource.PlayOneShot(loseSound);
-        //Destroy(player);
+        SceneManager.LoadScene("LoseScreen");
+        Debug.Log("u suck");
     }
 
     void YouWin()
     {
         hasWon = true; 
         Debug.Log("ya did it bud");
-        //SceneManager.LoadScene("WinScreen");
+        SceneManager.LoadScene("WinScreen");
         screenWin.SetActive(true);
-        audioSource.PlayOneShot(winSound);
     }
 
     public void Reset()
