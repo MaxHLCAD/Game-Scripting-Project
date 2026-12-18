@@ -409,6 +409,8 @@ GameObject:
   - component: {fileID: 249085004}
   - component: {fileID: 249085003}
   - component: {fileID: 249085006}
+  - component: {fileID: 249085007}
+  - component: {fileID: 249085008}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -640,6 +642,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &249085007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249085001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5cdbf005309fe14d810d1e90a595f2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSlider
+  buttonvisual: {fileID: 0}
+  hoverOffset: {x: 0, y: 0}
+  speed: 5
+  basePosition: {x: 0, y: 0}
+  target: {x: 0, y: 0}
+--- !u!114 &249085008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249085001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304fa3589e9d66e4bb5a1f432f466b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuitRaiseStart
+  quitVisual: {fileID: 0}
+  quitHoverOffset: {x: 0, y: 400}
+  startSlider: {fileID: 1438009257}
+  speed: 5
 --- !u!1 &323948771
 GameObject:
   m_ObjectHideFlags: 0
@@ -1343,7 +1378,7 @@ GameObject:
   - component: {fileID: 1438009251}
   - component: {fileID: 1438009254}
   - component: {fileID: 1438009256}
-  - component: {fileID: 1438009255}
+  - component: {fileID: 1438009257}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -1575,28 +1610,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!95 &1438009255
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1438009249}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 1
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1438009256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1627,6 +1640,23 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1438009257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1438009249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5cdbf005309fe14d810d1e90a595f2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSlider
+  buttonvisual: {fileID: 0}
+  hoverOffset: {x: 0, y: 200}
+  speed: 5
+  basePosition: {x: 0, y: 0}
+  target: {x: 0, y: 0}
 --- !u!1 &1629766892
 GameObject:
   m_ObjectHideFlags: 0
