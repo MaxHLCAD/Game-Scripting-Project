@@ -5,6 +5,13 @@ public class Restart : MonoBehaviour
 {
     public MoneyandWinLoseConditions moneyScript;
 
+    void Start()
+    {
+        //Grabbing money script
+        MoneyandWinLoseConditions[] tempArray = FindObjectsByType(typeof(MoneyandWinLoseConditions)) as MoneyandWinLoseConditions[];
+        moneyScript = tempArray[0];
+    }
+
     public void ResetEverything()
     {
         if (LoseCondition.Instance != null)

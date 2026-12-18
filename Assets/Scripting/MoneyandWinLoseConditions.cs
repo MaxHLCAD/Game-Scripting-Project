@@ -76,12 +76,12 @@ public class MoneyandWinLoseConditions : MonoBehaviour
         hasWon = true; 
         Debug.Log("ya did it bud");
         SceneManager.LoadScene("WinScreen");
-        screenWin.SetActive(true);
+        //screenWin.SetActive(true);
     }
 
     public void Reset()
     {
-        money = 500;
+        money = 20;
         screenWin.SetActive(false);
         screenLost.SetActive(false);
     }
