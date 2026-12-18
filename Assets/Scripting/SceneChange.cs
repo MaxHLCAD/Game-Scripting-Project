@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void StartButton()
     {
-        SceneManager.LoadScene(1); // Load constantscene
+        SceneManager.LoadScene("ConstantScene"); // Load constantscene
     }
 
     public void QuitButton()
